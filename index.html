@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alan Cisneros Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Alan Cisneros: boiler piping, an autonomous robot, and a microfluidic chip.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Straight conversion of the PowerPoint: one full-width section per slide, in slide order, with the deck's words, pictures, colors and line art. */
+:root{
+  color-scheme:light;
+  --ink:#404040; --black:#000; --white:#fff; --linen:#F7F6F3; --blush:#FBF4EF; --sand:#C6BFAA; --clay:#E3B18D;
+  --r:clamp(34px,5vw,64px); --gap:clamp(24px,4.2vw,60px); --pad:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:52px}
+body{margin:0;background:var(--linen);color:var(--ink);font:400 1.0625rem/1.55 "Figtree","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400;text-transform:uppercase;letter-spacing:.045em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,4rem)}
+h2{font-size:clamp(2rem,3.9vw,3rem)}
+h3{font-size:clamp(1.75rem,3vw,2.35rem)}
+h4{margin:0 0 .3em;font-size:1em;font-weight:400;letter-spacing:.03em}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--black);outline-offset:3px;border-radius:3px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--linen);border-bottom:1px solid var(--sand)}
+nav ul{list-style:none;margin:0 auto;max-width:1360px;padding:0 var(--pad);display:flex;justify-content:flex-end;gap:clamp(16px,3vw,36px)}
+nav a{display:block;padding:12px 0;text-decoration:none;white-space:nowrap;font-size:1rem}
+nav a:hover{text-decoration:underline}
+
+.slide{position:relative;overflow:hidden}
+.in{position:relative;max-width:1360px;margin:0 auto;padding:clamp(56px,7vw,104px) var(--pad)}
+.linen{background:var(--linen)} .plain{background:var(--white)} .blush{background:var(--blush)}
+.art{position:absolute;display:block;height:auto;fill:none;stroke:var(--sand);stroke-width:1.4;pointer-events:none}
+.art *{vector-effect:non-scaling-stroke}
+
+figure{margin:0;position:relative}
+.frame{background:var(--white);border:1.5px solid var(--black);border-radius:var(--r);overflow:hidden;padding-block:calc(var(--r)*.9);display:grid;align-items:center}
+.frame.pad{padding:calc(var(--r)*.5)}
+.frame img{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;text-align:center;color:var(--black);font-size:1.125rem;line-height:1.35}
+figcaption small{display:block;margin-top:4px;font-size:.8125rem;line-height:1.45}
+
+/* Slide 1 */
+.title .in{min-height:clamp(440px,50vw,640px);display:flex;flex-direction:column;justify-content:flex-end}
+.title .art{left:0;top:0;width:77.8%}
+.title .text{margin-left:52%}
+.title p{margin-top:14px;font-size:clamp(1.2rem,1.8vw,1.5rem)}
+
+/* Line art behind the pictures on slides 2, 4, 7 and 10 */
+.bio .in,.intro .in,.pics{position:static}
+.text,.pics .frame,.pics figcaption{position:relative;z-index:1}
+.linen figcaption{width:fit-content;margin-inline:auto;padding:0 10px 20px;background:var(--linen)}
+
+/* Slide 2 */
+.bio .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:var(--gap);align-items:center}
+.bio .art{right:0;top:0;width:51%;height:100%;stroke:var(--clay)}
+.bio h2{margin-bottom:28px}
+.bio .text>p{max-width:44ch;font-size:1.125rem}
+.contact{margin:32px 0 0;font-size:1rem}
+.contact b{display:block;font-weight:700;margin-bottom:4px}
+.contact span{display:block}
+.contact a{display:inline-block;max-width:100%}
+
+/* Slide 3 */
+.overview .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--gap);align-items:end;min-height:clamp(420px,42vw,600px)}
+.overview .art{left:0;top:0;width:min(33%,480px)}
+.overview ul{list-style:none;margin:0;padding:0;display:grid;gap:36px}
+.overview li a{display:block;text-decoration:none}
+.overview li b{display:block;font-weight:400;font-size:1.5rem;letter-spacing:.05em;line-height:1.3;text-decoration:underline;text-decoration-color:var(--clay);text-decoration-thickness:1.5px;text-underline-offset:6px}
+.overview li span{display:block;margin-top:6px}
+.overview li a:hover b{text-decoration-color:var(--black)}
+
+/* Slides 4, 7, 10 */
+.intro .in{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:var(--gap);align-items:center}
+.intro .art{left:0;top:13%;width:48.2%;height:74%}
+.intro .text{order:2}
+.intro h2{margin-bottom:22px}
+.intro .text p{max-width:48ch}
+.robot-pic{width:min(100%,430px);margin-inline:auto}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.two figure+figure{margin-top:clamp(0px,9vw,130px)}
+
+/* Slides 5, 6, 8, 9, 11, 12 */
+.detail h3{text-align:center;margin-bottom:clamp(28px,3.4vw,44px)}
+.detail+.detail .in{padding-top:0}
+.detail .art{left:0;top:0;width:100%;height:270px;stroke:var(--clay)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:var(--gap);align-items:center}
+.notes{display:grid;gap:26px}
+.notes p{font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1fr);gap:clamp(12px,2vw,28px)}
+.pair figure{display:grid;grid-template-rows:1fr auto}
+.below{margin-top:30px;max-width:58ch}
+.watch{width:fit-content;max-width:100%;margin:36px auto 0;padding:14px 24px;background:var(--white);border:1.5px solid var(--black);border-radius:22px;color:var(--black);font-size:1.125rem;line-height:1.45}
+
+pre{margin:0;color:var(--black);font:.875rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span{display:block;padding-left:3ch;text-indent:-3ch;min-height:1.6em}
+
+.cads{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:14px}
+.chipfigs{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.mats{grid-template-columns:minmax(0,.63fr) auto minmax(0,1fr);gap:clamp(14px,2.2vw,32px)}
+.mats p{margin-top:10px;text-align:center;color:var(--black);font-size:.9375rem;line-height:1.35}
+.arrow{text-align:center;color:var(--black);font-size:.9375rem}
+.arrow svg{display:block;width:clamp(48px,6vw,84px);height:auto;margin:6px auto 0}
+
+/* Slide 13 */
+.close .in{min-height:clamp(300px,34vw,440px);display:flex;align-items:center}
+.close .art{left:0;top:0;height:100%;width:auto}
+.close h2{margin-left:35%}
+
+@media (max-width:860px){
+  .title .text,.close h2{margin-left:0}
+  .title .art{width:auto;height:60%}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .detail h3{text-align:left;margin-bottom:26px}
+  .detail .art{display:none}
+  .detail+.detail .in{padding-top:8px}
+  .close .art{left:auto;right:0;transform:scaleX(-1)}
+}
+@media (max-width:640px){
+  .bio .in,.overview .in,.intro .in{grid-template-columns:minmax(0,1fr)}
+  .intro .text{order:0}
+  .pics{position:relative}
+  .bio .art,.intro .art{left:calc(-1*var(--pad));right:auto;top:0;width:100vw;height:100%}
+  .bio figure{max-width:420px}
+  .robot-pic{margin-inline:0;max-width:380px}
+  .overview .in{min-height:0;padding-top:calc(39vw + 22px)}
+  .overview .art{width:43vw}
+  .close .art{right:-64px}
+}
+@media (max-width:560px){
+  nav ul{justify-content:space-between;gap:10px}
+  .chipfigs{grid-template-columns:minmax(0,1fr)}
+  .chipfigs figure+figure{width:min(100%,290px);margin-inline:auto}
+  .mats{grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px}
+  .mats>div:first-child{width:66%}
+  .arrow svg{transform:rotate(90deg);width:56px;margin-top:14px}
+  pre{font-size:.8125rem}
+  .two figure+figure{margin-top:36px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <ul>
+    <li><a href="#bio">Bio</a></li>
+    <li><a href="#boiler">The Boiler</a></li>
+    <li><a href="#robot">The Robot</a></li>
+    <li><a href="#chip">The Chip</a></li>
+  </ul>
+</nav>
+
+<!-- Slide 1 -->
+<header class="slide linen title">
+  <svg class="art" viewBox="102.8 164.3 995.9 530.3" aria-hidden="true"><path d="M129.17 123.06 412.63 546.64 866.16 460.85 951.19 .95 151.85 442.09 522.23 672.65 773.56 568.09 611.05 .95 1.37 130.18 522.23 434.04 1096.7 125.74Z"/><path d="M423.91 158.12 564.85 286.95 785.44 158.12"/><path d="M354.47 158.12 452.51 307.37 736.42 248.14 689.44 158.12"/><path d="M307.49 158.12 370.81 246.09 536.25 158.12"/><path d="M816.76 158.12 550.38 352.31 579.75 158.12"/><path d="M223.74 158.12 481.1 378.86 705.04 411.54 807.17 158.12"/></svg>
+  <div class="in">
+    <div class="text">
+      <h1>Engineering Portfolio</h1>
+      <p>Alan Cisneros</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- Slide 2 -->
+<section class="slide plain bio" id="bio">
+  <div class="in">
+    <div class="text">
+      <h2>Bio</h2>
+      <p>I am a first-year graduate student at USC studying Mechanical Engineering with an interest in fluid, thermal, and systems engineering. I would love to apply these areas to the rocket/space industry. Here, I will demonstrate projects from my time at UC Irvine and other organizations.</p>
+      <div class="contact">
+        <b>Contact</b>
+        <span>Email: <a href="mailto:cisnealan626@gmail.com">cisnealan626@gmail.com</a></span>
+        <span>Number: <a href="tel:+13235351009">(323)-535-1009</a></span>
+        <span>LinkedIn: <a href="https://www.linkedin.com/in/alan-cis/" target="_blank" rel="noopener">https://www.linkedin.com/in/alan-cis/</a></span>
+      </div>
+    </div>
+    <figure class="pics">
+      <svg class="art" viewBox="0 224.65 703.4 719.65" preserveAspectRatio="none" aria-hidden="true"><path d="M807.49 144.44 209.04 461.04 330.25 967.59 980 1062.57 356.76 169.77 31.02 583.46 178.74 864.17 980 682.66 797.42 1.7 368.12 583.46 803.7 1225.09Z"/><path d="M708.39 275.04 303.51 604.4 708.39 909.25"/><path d="M708.39 556.91 309.64 324.06 191.68 728.49 639 808.15 708.39 716.23"/><path d="M664.54 944.85 530.24 634.89 708.39 431.53"/><path d="M708.39 549.03 620.62 459.89 435.26 612.06 584.84 688.19 708.39 616.71"/><path d="M708.39 408.17 517.98 592.15 681.9 714.7 708.39 687.54"/><path d="M609.9 420.57 450.04 551.29 567 738.17 678.83 574.04Z"/></svg>
+      <div class="frame"><img src="img/alan-cisneros.jpg" width="960" height="1208" alt="Alan Cisneros in his graduation gown under the arch of the Henry Samueli School of Engineering at UC Irvine"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- Slide 3 -->
+<section class="slide plain overview" id="overview">
+  <svg class="art" viewBox="369.65 180.7 567.74 508.5" aria-hidden="true"><defs><clipPath id="ov"><path d="M368.47 171.23h349.68v720H368.47z"/></clipPath></defs><path clip-path="url(#ov)" d="M218.32 607.76 579.33 350.58 607.5 1 26.68 398.33 39.43 816.82 549.78 603.84 380.42 58.34 15.25 315.86 117.97 660.46 612.72 498.13 692.02 160.63 487.92 17.58 .27 324.4"/><path d="M368.47 382.78 937.21 171.23"/></svg>
+  <div class="in">
+    <h2>Overview</h2>
+    <ul>
+      <li><a href="#boiler"><b>Parker Boiler</b><span>Assembly And Quality Control Of Boiler Piping Design</span></a></li>
+      <li><a href="#robot"><b>Autonomous Robot</b><span>Design And Construction Of A Fully Autonomous Robot</span></a></li>
+      <li><a href="#chip"><b>Microfluidic Chip</b><span>Research And Development Of A Microfluidic Cell Engineering Platform</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 4 -->
+<section class="slide linen intro" id="boiler">
+  <div class="in">
+    <div class="text">
+      <h2>Parker Boiler</h2>
+      <p>The Parker Boiler project was a task given by SoCalGas to the UCICL. The goal was to design and build a testing apparatus for a hydrogen and natural gas fuel mixture to test the emissions and efficiency within a boiler. I was on a team of four, with my advisor serving as the lead. My role was to budget and assemble the piping system.</p>
+    </div>
+    <figure class="pics boiler-pic">
+      <svg class="art" viewBox="0 0 616.71 546.01" preserveAspectRatio="none" aria-hidden="true"><path d="M351.89 209.44 443.79 118.4 477.66 271.88 258.35 286.08 268.09 95.55 588.21 225.18 397.43 343.16Z"/><path d="M170.99 286.08 475.88 25.79 527.59 459.06 121.06 402.02 170.99 54.31 614.96 357.4 392.97 419.83 408.13 2.61 573.95 286.08 301.15 544.64 129.98 15.09 607.82 119.62 585.67 523.2Z"/><path d="M.31 514.44 352.68 351.72 490.75 228.75 305.7 201.08 352.68 351.72"/></svg>
+      <div class="frame pad"><img src="img/parker-boiler.jpg" width="750" height="720" loading="lazy" alt="Parker steam boiler: a black steel cabinet with a gauge on top and valves and piping along its side"></div>
+      <figcaption>Boiler <small><i>Note. Adapted</i> from <a href="https://parkerboiler.com/products/steam-boilers/" target="_blank" rel="noopener">https://parkerboiler.com/products/steam-boilers/</a></small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Slide 5 -->
+<section class="slide blush detail" aria-labelledby="t-boiler">
+  <svg class="art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M88.1 0 77.2 100M74.6 85H100"/></svg>
+  <div class="in">
+    <h3 id="t-boiler">The Boiler</h3>
+    <div class="row">
+      <div class="notes">
+        <div><h4>Objectives:</h4><p>To design and build a piping system that fits outside, within the fenced area of the UCICL, at an economical cost for testing a natural gas and hydrogen fuel mixture.</p></div>
+        <div><h4>My Contributions:</h4><p>Purchased the pipes, valves, and fittings and successfully ran the boiler based on the plans the Parker company provided.</p></div>
+        <div><h4>Technical Details &amp; Skills:</h4><p>Used Excel to organize and disseminate the costs of the piping system for the boiler. Created a CAD model in SolidWorks to better visualize the length and piping needed for the boiler.</p></div>
+      </div>
+      <figure>
+        <div class="frame pad"><img src="img/piping-diagram.png" width="1097" height="843" loading="lazy" alt="Boiler piping diagram with five lines highlighted in yellow: steam line, water supply line, blowoff tank line, gas supply line and overflow line"></div>
+        <figcaption>Boiler Piping Diagram</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 6 -->
+<section class="slide blush detail" aria-label="The Boiler, result">
+  <div class="in">
+    <div class="row">
+      <div class="notes">
+        <div><h4>Result:</h4><p>Water leaking out of the blow-off line and steam coming out of the steam line indicate that these high-risk pipelines were torqued to spec and were working as intended. This allowed UCICL the go-ahead for testing. Costs also turned out to be about $800, which was well within UCICL’s budget.</p></div>
+      </div>
+      <div class="pair">
+        <figure><div class="frame"><img src="img/blow-off-line.jpg" width="900" height="1614" loading="lazy" alt="Blow-off tank and vertical vent pipe installed outside against a wall of piping"></div><figcaption>Blow Off Line</figcaption></figure>
+        <figure><div class="frame"><img src="img/steam-line.jpg" width="1100" height="1190" loading="lazy" alt="White steam venting from the end of the black steam line against a blue sky"></div><figcaption>Steam Line</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7 -->
+<section class="slide linen intro" id="robot">
+  <div class="in">
+    <div class="text">
+      <h2>Autonomous Robot</h2>
+      <p>The Autonomous Robot project was a requirement to pass the MAE 106 course at UCI. The goal was to build and assemble a robot that could move forward and turn into a gap in an obstacle course made by the professor. I was in a team of three, with my role being the team lead and my technical responsibility being software.</p>
+    </div>
+    <figure class="pics robot-pic">
+      <svg class="art" viewBox="0 0 616.71 546.01" preserveAspectRatio="none" aria-hidden="true"><path d="M351.89 209.44 443.79 118.4 477.66 271.88 258.35 286.08 268.09 95.55 588.21 225.18 397.43 343.16Z"/><path d="M170.99 286.08 475.88 25.79 527.59 459.06 121.06 402.02 170.99 54.31 614.96 357.4 392.97 419.83 408.13 2.61 573.95 286.08 301.15 544.64 129.98 15.09 607.82 119.62 585.67 523.2Z"/><path d="M.31 514.44 352.68 351.72 490.75 228.75 305.7 201.08 352.68 351.72"/></svg>
+      <div class="frame"><img src="img/robot-front.jpg" width="900" height="1200" loading="lazy" alt="Front view of the robot: a wooden frame with a large rubber tire on top, wiring in the middle and small wheels at the base"></div>
+      <figcaption>Front View of Robot</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Slide 8 -->
+<section class="slide blush detail" aria-labelledby="t-robot">
+  <svg class="art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M88.1 0 77.2 100M74.6 85H100"/></svg>
+  <div class="in">
+    <h3 id="t-robot">The Robot</h3>
+    <div class="row">
+      <div class="notes">
+        <div><h4>Objectives:</h4><p>To design and build an autonomous robot that can travel through an obstacle course or able to move outside of its position and make a turn based on compass direction.</p></div>
+        <div><h4>My Contributions:</h4><p>A dead-reckoning-esque code was integrated into the robot’s Arduino to navigate the robot out of its current position and turn.</p></div>
+        <div><h4>Technical Details &amp; Skills:</h4><p>Developed a PID controller on an Arduino and helped mitigate noise that would affect the compass.</p></div>
+      </div>
+      <figure>
+        <div class="frame pad"><pre><span>//PID Controller</span><span>//Derivative Error</span><span>float error = theta_t*180/PI - theta_filtered;</span><span>float errorDerivative = (error - previousError) / (float)elapsedTime;  //&nbsp;Calculates the derivative error</span><span></span><span>//Integral error</span><span>float error_i = (theta_t*180/PI - theta_filtered);</span><span>er_int += error_i*elapsedTime;</span><span>//proportional Gain</span><span>angle_error = theta_t*180/PI - theta_filtered ; //</span><span></span><span>//Serial.print("\t theta_t: "); Serial.print(theta_t*180/PI);</span><span>//Serial.print("\t theta read: "); Serial.println(theta_filtered);</span><span>float serv = 180 - (theta_s -1*off + Kp*angle_error + Kd*errorDerivative + Ki*er_int); //the angle that will be used to turn servo</span><span>float turn = map(serv,0,180,50,130); //alternative option... map 0,360 to 50,130</span><span>myservo.write(constrain(turn,55,125)); //constrains servo to turn</span><span>previousError = error; //resets time for derivative error</span><span>previousTime = currentTime;</span><span>//Serial.print("\t SERVO: "); Serial.print(turn);</span><span>// Serial.print("\t SERVO: "); Serial.print(turn);</span></pre></div>
+        <figcaption>Arduino Code For PID</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 9 -->
+<section class="slide blush detail" aria-label="The Robot, result">
+  <div class="in">
+    <div class="row">
+      <div class="notes">
+        <div><h4>Result:</h4><p>The robot was able to move out of its initial position and make the turn, using the navigational software coded into the Arduino. The physical output could be seen through the rotation of the servo in the steering mechanism.</p></div>
+      </div>
+      <figure>
+        <div class="frame"><img src="img/steering-mechanism.jpg" width="1090" height="785" loading="lazy" alt="CAD model of the steering mechanism: a servo linked to two front wheels on a wooden base"></div>
+        <figcaption>Steering Mechanism</figcaption>
+      </figure>
+    </div>
+    <p class="watch">Link to watch robot move:<br><a href="https://youtube.com/shorts/rIZSBFYNohM?feature=share" target="_blank" rel="noopener">https://youtube.com/shorts/rIZSBFYNohM?feature=share</a></p>
+  </div>
+</section>
+
+<!-- Slide 10 -->
+<section class="slide linen intro" id="chip">
+  <div class="in">
+    <div class="text">
+      <h2>Microfluidic Chip</h2>
+      <p>The Microfluidic Engineering Platform, or Microfluidic Chip, was my senior capstone project at UCI. This project was in collaboration with the BioMiNT labs at UCI. The goal was to build upon the “lab on a chip” research and optimize it. I was on a team of four, serving as team lead. My technical responsibility was to research and develop the design and materials of the chips to expedite the chip development process.</p>
+    </div>
+    <div class="pics two">
+      <svg class="art" viewBox="0 0 616.71 546.01" preserveAspectRatio="none" aria-hidden="true"><path d="M351.89 209.44 443.79 118.4 477.66 271.88 258.35 286.08 268.09 95.55 588.21 225.18 397.43 343.16Z"/><path d="M170.99 286.08 475.88 25.79 527.59 459.06 121.06 402.02 170.99 54.31 614.96 357.4 392.97 419.83 408.13 2.61 573.95 286.08 301.15 544.64 129.98 15.09 607.82 119.62 585.67 523.2Z"/><path d="M.31 514.44 352.68 351.72 490.75 228.75 305.7 201.08 352.68 351.72"/></svg>
+      <figure>
+        <div class="frame"><img src="img/chip-eye-view.jpg" width="429" height="389" loading="lazy" alt="Clear microfluidic chip with green dye in its winding channel and wires attached at both sides"></div>
+        <figcaption>Eye View Of Chip <small><i>Note. Adapted</i> from M. Aghaamoo, Y.H. Chen, X. Li, N. Garg, R. Jiang, J. Yun, and A. P. Lee, Advanced Science 2021, In press</small></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="img/chip-microscope.jpg" width="300" height="271" loading="lazy" alt="Microscope view of two rows of angled structures along the chip's channels"></div>
+        <figcaption>Microscopic View Of Chip</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 11 -->
+<section class="slide blush detail" aria-labelledby="t-chip">
+  <svg class="art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M88.1 0 77.2 100M74.6 85H100"/></svg>
+  <div class="in">
+    <h3 id="t-chip">The Chip</h3>
+    <div class="row">
+      <div class="notes">
+        <div><h4>Objectives Pt 1:</h4><p>To develop a microfluidic chip design that would increase the flow rate of cells.</p></div>
+        <div><h4>Contributions:</h4><p>Collaborated with a teammate to research and construct a better chip design.</p></div>
+        <div><h4>Technical Details &amp; Skills:</h4><p>Used SolidWorks drawings to design chips that have a channel width of 500 microns and are able to fit on a wafer with a diameter of 114 millimeters, with the goal of increasing flow rate.</p></div>
+      </div>
+      <div>
+        <div class="chipfigs">
+          <figure>
+            <div class="frame pad cads"><img src="img/chip-cad-series.jpg" width="900" height="556" loading="lazy" alt="CAD drawing of a chip with one long winding channel"><img src="img/chip-cad-parallel.jpg" width="640" height="909" loading="lazy" alt="CAD drawing of a chip with three winding channels running in parallel"></div>
+            <figcaption>CAD Chip Designs</figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="img/chip-mask.jpg" width="844" height="812" loading="lazy" alt="Round black photomask with four chip designs on it, labeled MAE 2026"></div>
+            <figcaption>Chip Mask For SU-8 Production</figcaption>
+          </figure>
+        </div>
+        <div class="notes below"><div><h4>Results:</h4><p>After developing the chip in the cleanroom, the chip design was able to more than double the flow rate.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 12 -->
+<section class="slide blush detail" aria-label="The Chip, part 2">
+  <div class="in">
+    <div class="row">
+      <div class="notes">
+        <div><h4>Objectives Pt 2:</h4><p>To research and test a material that would reduce the time and cost of manufacturing a chip.</p></div>
+        <div><h4>Contributions:</h4><p>Discussed and skimmed through many papers to find promising materials such as PMMA and Polypropylene (PP). After locating these materials, the testing process began by manufacturing each material using the hot embossing machine. Quality checks were also done to ensure the microfluidic channels were not broken.</p></div>
+        <div><h4>Technical Details &amp; Skills:</h4><p>To manufacture thermoplastics, such as PMMA and PP, a hot embossing machine was used. Quality checks were done using a microscope, checking for any warping or discontinuities in the channels.</p></div>
+      </div>
+      <div>
+        <figure>
+          <div class="frame pad mats">
+            <div><img src="img/pmma.jpg" width="650" height="845" loading="lazy" alt="Two clear PMMA chips, both warped and bubbled"><p>PMMA: 10 Weeks Of Testing</p></div>
+            <div class="arrow">Failure<svg viewBox="0 0 260 124" aria-hidden="true"><path d="M0 30h198V0l62 62-62 62V93H0z" fill="#000"/></svg></div>
+            <div><img src="img/polypropylene.jpg" width="1045" height="487" loading="lazy" alt="Gloved hand holding a flat polypropylene chip with intact channels in front of the hot embossing machine"><p>Polypropylene: 7 Weeks Of Testing</p></div>
+          </div>
+          <figcaption>Chip Materials</figcaption>
+        </figure>
+        <div class="notes below"><div><h4>Results:</h4><p>After 10 weeks of testing PMMA, there were no chips that were able to be made without any warping or broken channels. After 7 weeks of testing PP, a chip was finally able to be produced, which has yet to be tested for leaks.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Slide 13 -->
+<footer class="slide linen close">
+  <svg class="art" viewBox="0 0 333.81 721.01" aria-hidden="true"><path d="M77.67 .48 283.97 252.34 332.99 501.05 106.27 720.48"/><path d="M.59 145.65 310.52 172.2 173.67 564.37 .59 666.5"/><path d="M.59 268.72 257.42 452.03 228.82 720.48"/><path d="M.59 55.77 271.71 396.88 .59 564.37"/><path d="M.59 229.39 129 290.67 91.97 433.65 .59 519.43"/></svg>
+  <div class="in"><h2>Thank you for<br>reading!</h2></div>
+</footer>
+
+</body>
+</html>
